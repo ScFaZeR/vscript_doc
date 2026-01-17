@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VScript Doc - Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Theme */
+            --bg-color: #ffffff;
+            --text-color: #1f2937;
+            --sidebar-bg: #f9fafb;
+            --sidebar-border: #e5e7eb;
+            --code-bg: #f3f4f6;
+            --pre-bg: #1e293b;
+            --pre-text: #e2e8f0;
+            --border-color: #e5e7eb;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --sidebar-width: 300px;
+            --header-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --sidebar-bg: #1e293b;
+            --sidebar-border: #334155;
+            --code-bg: #334155;
+            --pre-bg: #020617;
+            --pre-text: #f8fafc;
+            --border-color: #334155;
+            --accent-color: #60a5fa;
+            --accent-hover: #93c5fd;
+            --header-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            z-index: 50;
+            transition: transform 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            display: block;
+            color: var(--text-color);
+            text-decoration: none;
+            letter-spacing: -0.025em;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-group {
+            margin-bottom: 2rem;
+        }
+
+        .nav-header {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-color);
+            opacity: 0.6;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            color: var(--accent-color);
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+            opacity: 1;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem 5%;
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .content-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+            background: linear-gradient(to right, var(--text-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            width: fit-content;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.015em;
+        }
+
+        p {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: var(--accent-color);
+        }
+
+        /* Code Blocks */
+        .code-block-wrapper {
+            position: relative;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        pre {
+            background-color: var(--pre-bg);
+            color: var(--pre-text);
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+            display: block;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0;
+        }
+
+        .code-block-wrapper:hover .copy-btn {
+            opacity: 1;
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border-left: 4px solid;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .alert-info {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            color: var(--text-color);
+        }
+
+        .alert-warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            border-color: #f59e0b;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* Lists */
+        ol,
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--sidebar-bg);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <a href="#" class="logo">VScript <span>Doc</span></a>
+
+        <div class="nav-group">
+            <div class="nav-header">Bienvenue</div>
+            <a href="#introduction" class="nav-link">Introduction</a>
+            <a href="#installation" class="nav-link">Installation</a>
+            <a href="#configuration" class="nav-link">Configuration</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Intégration</div>
+            <a href="#items-configuration" class="nav-link">Configuration des Items</a>
+            <a href="#localization" class="nav-link">Traduction (Locales)</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Support</div>
+            <a href="#" class="nav-link">Discord</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <header>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                    <span id="themeIcon">🌙</span> <span id="themeText">Mode Sombre</span>
+                </button>
+            </header>
+
+            <section id="introduction">
+                <h1>Introduction</h1>
+                <p><strong>VScript Doc</strong> est un système complet de gestion de documents pour FiveM. Il permet aux
+                    joueurs de rédiger, signer, verrouiller, copier et même importer des documents depuis Google Docs
+                    directement en jeu.</p>
+                <div class="alert alert-info">
+                    <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                        <strong>Note :</strong> Cette ressource est compatible avec les frameworks <code>QBCore</code>,
+                        <code>Qbox</code>, et <code>ESX</code>, ainsi que les inventaires <code>OX Inventory</code> et
+                        <code>Core Inventory</code>.
+                    </div>
+                </div>
+            </section>
+
+            <section id="installation">
+                <h2>Installation</h2>
+                <p>Suivez ces étapes pour installer la ressource sur votre serveur :</p>
+                <ol>
+                    <li>Téléchargez la ressource et placez-la dans votre dossier <code>resources</code>.</li>
+                    <li>Ajoutez <code>ensure vscript_doc</code> à votre fichier <code>server.cfg</code>.</li>
+                    <li>Configurez les items dans votre système d'inventaire (voir <a
+                            href="#items-configuration">Configuration des Items</a>).</li>
+                    <li>Redémarrez votre serveur.</li>
+                </ol>
+            </section>
+
+            <section id="configuration">
+                <h2>Configuration</h2>
+                <p>Le fichier de configuration se trouve dans <code>config.lua</code>. Vous pouvez ajuster les
+                    paramètres suivants :</p>
+
+                <div class="code-block-wrapper">
+                    <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                    <pre><code>Config = {}
+
+-- Framework : 'QBCore', 'Qbox', ou 'ESX'
+Config.Framework = 'ESX'
+
+-- Langue (fr, en, es, de, it, pt, ru, pl, nl, tr, sv)
+Config.Lang = 'fr'
+
+-- Items utilisés par le script
+Config.Items = {
+    document_vierge = "document_vierge"
+}
+
+-- Inventaire : 'ox', 'core', 'qb-inventory', 'esx_inventory'
+Config.Inventory = "ox"
+
+-- Mode Debug (affiche les logs dans la console serveur)
+Config.Debug = false</code></pre>
+                </div>
+            </section>
+
+            <section id="items-configuration">
+                <h2>Configuration des Items</h2>
+                <p>Vous devez ajouter l'item <code>document_vierge</code> à votre base de données ou à la configuration
+                    de votre inventaire. Choisissez la méthode qui correspond à votre système.</p>
+
+                <h3>1. SQL (Standard ESX / QBCore)</h3>
+                <p>Exécutez cette requête SQL si vous utilisiez la table <code>items</code> standard.</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                    <pre><code>INSERT INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
+('document_vierge', 'Document Vierge', 1, 0, 1);</code></pre>
+                </div>
+
+                <h3>2. OX Inventory</h3>
+                <p>Ajoutez ce bloc à <code>ox_inventory/data/items.lua</code>.</p>
+                <div class="alert alert-warning">
+                    <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <div>
+                        <strong>Important :</strong> L'item <strong>doit</strong> avoir <code>stack = false</code> pour
+                        que les métadonnées (contenu du document) soient sauvegardées correctement par document. Sinon
+                        tous vos documents partageront le même contenu !
+                    </div>
+                </div>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                    <pre><code>['document_vierge'] = {
+    label = 'Document Vierge',
+    weight = 100,
+    stack = false,  -- IMPORTANT: doit être false !
+    close = true,
+    description = 'Un document vierge à remplir'
+},</code></pre>
+                </div>
+
+                <h3>3. Core Inventory</h3>
+                <p>Ajoutez ce bloc à la configuration de Core Inventory (généralement <code>items.lua</code>).</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                    <pre><code>['document_vierge'] = {
+    label = 'Document Vierge',
+    weight = 1,
+    stack = false,  -- Recommandé pour les métadonnées uniques
+    description = 'Un document vierge à remplir'
+},</code></pre>
+                </div>
+
+                <h3>4. Image de l'Item</h3>
+                <p>Nous avons fourni une image pour l'item cohérente avec le style d'OX Inventory.</p>
+                <ul>
+                    <li>Chemin : <code>vscript_doc/html/img/document_vierge.png</code></li>
+                    <li>Copiez ce fichier dans le dossier d'images de votre inventaire (ex:
+                        <code>ox_inventory/web/images/</code>).
+                    </li>
+                </ul>
+            </section>
+
+            <section id="localization">
+                <h2>Traduction (Locales)</h2>
+                <p>Le script est fourni avec des traductions pré-configurées pour 11 langues.</p>
+                <p>Pour changer la langue, modifiez simplement la variable <code>Config.Lang</code> dans
+                    <code>config.lua</code>.
+                </p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                    <pre><code>Config.Lang = 'fr' -- Options: fr, en, es, de, it, pt, ru, pl, nl, tr, sv</code></pre>
+                </div>
+                <p>Vous pouvez également ajouter ou modifier des traductions dans le fichier <code>locales.lua</code>.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Theme Management
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+                icon.textContent = '🌙';
+                text.textContent = 'Mode Sombre';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.textContent = '☀️';
+                text.textContent = 'Mode Clair';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize theme from local storage
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').textContent = '☀️';
+            document.getElementById('themeText').textContent = 'Mode Clair';
+        }
+
+        // Sidebar Toggle for Mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Copy functionality
+        function copyCode(btn) {
+            const pre = btn.nextElementSibling;
+            const code = pre.querySelector('code').innerText;
+
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = btn.textContent;
+                btn.textContent = 'Copié !';
+                btn.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+                btn.style.color = '#10b981';
+
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.backgroundColor = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                document.getElementById('sidebar').classList.remove('open');
+            });
+        });
+    </script>
+</body>
+
+</html>
